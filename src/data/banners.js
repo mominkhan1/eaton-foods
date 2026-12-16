@@ -38,7 +38,7 @@ export const seedBanners = [
     heading: 'Add fries and a drink.',
     headingAccent: 'Just £2.49.',
     description:
-      'Any burger or club sandwich becomes a full meal for £2.49. Pick it as a size when you add the item.',
+      'Any burger becomes a full meal for £2.49. Pick it as a size when you add the item.',
     imageId: null,
     priceNote: 'Only',
     price: '£2.49',

@@ -54,7 +54,7 @@ cPanel → **phpMyAdmin** → select your database in the left sidebar.
 1. **Import** tab → Choose File → `server/schema.sql` → **Go**.
    Expect "Import has been successfully finished".
 2. **Import** again → `server/seed.sql` → **Go**.
-   This loads the real menu: 7 categories, 18 items, 6 option groups, 14
+   This loads the real menu: 10 categories, 24 items, 7 option groups, 14
    shifts, 3 banners.
 
 Check the **Structure** tab shows **18 tables**. These row counts are what a
@@ -63,12 +63,12 @@ means something did not load:
 
 | table | rows |
 |---|---|
-| `categories` | 7 |
-| `items` | 18 |
-| `item_sizes` | 28 |
-| `modifier_groups` | 6 |
-| `modifier_options` | 26 |
-| `item_modifier_groups` | 27 |
+| `categories` | 10 |
+| `items` | 24 |
+| `item_sizes` | 38 |
+| `modifier_groups` | 7 |
+| `modifier_options` | 29 |
+| `item_modifier_groups` | 15 |
 | `shifts` | 14 |
 | `closed_dates` | 2 |
 | `banners` | 3 |
@@ -613,6 +613,7 @@ migration rather than a re-import.
 | File | What it does | Needed if |
 |---|---|---|
 | `001-banner-slide-fields.sql` | Widens `banners` to hold a whole slide — the eyebrow, the orange second line, the offer price, the second button, and the open/closed line. | Your database was created before this change. Without it, saving a slide fails and roughly half of what the shop typed is dropped. |
+| `003-menu-december-2026.sql` | Replaces the menu with the December 2026 price list. Keeps orders and photos; hides dropped items. | Your database still has the old menu (Club Sandwich, Chick N' Bun). |
 
 Each is safe to run once on an existing database and unnecessary on a fresh
 install, which gets the same columns from `schema.sql`.

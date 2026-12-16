@@ -279,14 +279,13 @@ function lineFor(itemId, sizeIndex = 0, modifierPicks = [], quantity = 1) {
 }
 
 test('a line is size price plus paid modifiers', () => {
-  // Holy Smash £6.99 + peri salt £0.50 + ketchup dip £0.50 = £7.99
-  const line = lineFor('holy-smash', 0, [
-    ['sauceChoice', 'ketchup'],
+  // Plain Fries £3.99 + peri peri salt £0.50 + BBQ sauce £1.00 = £5.49
+  const line = lineFor('fries', 0, [
     ['extraDips', 'peri-salt'],
-    ['extraDips', 'ketchup-dip'],
+    ['extraSauce', 'bbq'],
   ]);
 
-  assert.equal(lineUnitPence(line), 799, formatPence(lineUnitPence(line)));
+  assert.equal(lineUnitPence(line), 549, formatPence(lineUnitPence(line)));
 });
 
 test('free sauce choices do not change the price', () => {
@@ -312,8 +311,8 @@ test('"make it a meal" is a size worth exactly the board price', () => {
 
 test('every main offers the meal upgrade at the same upcharge', () => {
   const mains = seedMenuItems.filter((item) => item.sizes.some((size) => size.id === 'meal'));
-  // 2 beef burgers + 2 chicken burgers + 2 club sandwiches.
-  assert.equal(mains.length, 6, `expected 6 mealable mains, found ${mains.length}`);
+  // 2 UFO burgers + 2 Crispy Crunch. Nuggets and poppers are checked below.
+  assert.equal(mains.length, 4, `expected 4 mealable mains, found ${mains.length}`);
 
   for (const item of mains) {
     const single = item.sizes.find((size) => size.id === 'single');
@@ -324,6 +323,17 @@ test('every main offers the meal upgrade at the same upcharge', () => {
       toPence(MEAL_UPCHARGE),
       `${item.name} has the wrong meal upcharge`,
     );
+  }
+});
+
+test('nuggets and poppers offer the meal upgrade on every portion size', () => {
+  for (const id of ['chicken-nuggets', 'chicken-poppers']) {
+    const { sizes } = findSeedItem(id);
+    for (const pieces of [6, 8, 10]) {
+      const plain = sizes.find((size) => size.id === `${pieces}pc`);
+      const meal = sizes.find((size) => size.id === `${pieces}pc-meal`);
+      assert.equal(toPence(meal.price) - toPence(plain.price), toPence(MEAL_UPCHARGE));
+    }
   }
 });
 
@@ -415,9 +425,9 @@ test('surcharge is charged on the discounted subtotal', () => {
 });
 
 test('a discount that crosses the free-delivery line still charges delivery', () => {
-  // 3 × Chick N' Bun meal = £25.44 gross, over the £25 threshold; the 10%
+  // 3 × Crispy Crunch meal = £25.44 gross, over the £25 threshold; the 10%
   // promo drops it to £22.90, which is under it again.
-  const lines = [lineFor('chick-n-bun', 1, [['sauceChoice', 'mayonnaise']], 3)];
+  const lines = [lineFor('crispy-crunch', 1, [['crispySauce', 'mayonnaise']], 3)];
   const withoutPromo = calculateTotals(lines, ORDER_TYPE.DELIVERY);
   const withPromo = calculateTotals(lines, ORDER_TYPE.DELIVERY, orderSetup.promo.code);
 
@@ -507,8 +517,8 @@ test('a dangling group reference degrades quietly rather than crashing', () => {
 });
 
 test('identical configurations produce the same line id', () => {
-  const a = lineFor('holy-smash', 0, [['sauceChoice', 'ketchup'], ['extraDips', 'peri-salt']]);
-  const b = lineFor('holy-smash', 0, [['extraDips', 'peri-salt'], ['sauceChoice', 'ketchup']]);
+  const a = lineFor('fries', 0, [['extraSauce', 'bbq'], ['extraDips', 'peri-salt']]);
+  const b = lineFor('fries', 0, [['extraDips', 'peri-salt'], ['extraSauce', 'bbq']]);
   assert.equal(a.lineId, b.lineId, 'modifier order should not create a separate basket line');
 });
 

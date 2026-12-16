@@ -57,7 +57,7 @@ export default function MenuBrowser({ id = 'menu' }) {
             className="field"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder={`Search ${total} items — wings, burger, family…`}
+            placeholder={`Search ${total} items — burger, rice, wrap…`}
           />
         </label>
 

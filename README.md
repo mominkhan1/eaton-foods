@@ -5,8 +5,8 @@ Comet Way, Hatfield, Hertfordshire AL10 0XR. Halal.
 React + Vite + Tailwind v4, with a PHP/MySQL backend.
 
 The menu in [src/data/menu.js](src/data/menu.js) is transcribed from the
-printed board: 7 categories, 18 items, 6 option groups. Run `npm run menu` to
-print it and check it against the board.
+shop's price list: 10 categories, 24 items, 7 option groups. Run `npm run menu`
+to print it and check it against the price list.
 
 The ordering flow deliberately mirrors the Next Order platform used by
 `morleys-fried-chicken-hatfield.nextorder.com`; the visual design does not.
@@ -277,11 +277,9 @@ with the surcharge charged on the *discounted* subtotal.
 
 ## Open questions on the menu
 
-Two things the printed board does not settle:
+One thing the price list does not settle:
 
-1. **BBQ Royale has no price on the board.** Seeded at £6.99 to match Holy
-   Smash — confirm before going live.
-2. **The meal drink is an optional group, not a required one.** "Make it a
+1. **The meal drink is an optional group, not a required one.** "Make it a
    meal" is a *size*, and the configurator cannot yet show a group for one size
    only, so a required drink choice would also block people ordering the burger
    on its own. It is therefore `min 0` and labelled *"Meal drink — if you are
