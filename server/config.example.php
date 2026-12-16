@@ -84,6 +84,15 @@ return [
         'apple_pay'  => false,
     ],
 
+    // ── Res-Pos till ───────────────────────────────────────────────────────
+    // Sends each paid order to the shop's till. The owner creates the key in
+    // Res-Pos under Settings > Website orders. It is a secret: it belongs only
+    // in this file. Leave it empty to switch the till off.
+    'respos' => [
+        'api_key'  => '',
+        'base_url' => 'https://respos.qubexistech.com/api/v1',
+    ],
+
     // ── Email ──────────────────────────────────────────────────────────────
     // Sent through the server's own mail system (PHP mail() → Exim on cPanel).
     // Nothing to install.

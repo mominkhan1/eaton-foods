@@ -13,6 +13,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../lib/paypal.php';
+require_once __DIR__ . '/../lib/respos.php';
 
 /**
  * POST /api/orders/{reference}/paypal-order
@@ -293,6 +294,8 @@ function mark_order_paid_by_paypal(array $order, string $captureId): void
      */
     $fresh = find_order_by_reference($order['reference']);
     if ($fresh) {
+        // The till hears at the same moment as the kitchen's email, for the same reason.
+        respos_forward_order($fresh);
         notify_order_placed(present_order($fresh, false));
     }
 }
