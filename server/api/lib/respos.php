@@ -177,7 +177,21 @@ function respos_order_payload(array $order, ?string $paymentRef = null): array
  */
 function respos_forward_order(array $row): bool
 {
+    // One line per paid order, so the log shows whether the till step ran at all.
+    error_log(sprintf('[eaton][respos] %s: paid, sending to the till', $row['reference'] ?? '?'));
+
     if (!respos_is_configured()) {
+        // Say so, instead of silently doing nothing: the shop can then see why an order never reached the till.
+        error_log(sprintf('[eaton][respos] %s: not sent, no Res-Pos key in eaton-config.php', $row['reference'] ?? '?'));
+        try {
+            db_run(
+                'INSERT INTO order_events (order_id, event_type, detail) VALUES (?, ?, ?)',
+                [$row['id'], 'pos', 'Till not set up: no Res-Pos key in the config']
+            );
+        } catch (Throwable $e) {
+            // Logging must never break a paid order.
+        }
+
         return false;
     }
 
